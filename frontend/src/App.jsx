@@ -1,38 +1,40 @@
-import { useEffect, useState } from 'react'
-import GraphView from './GraphView.jsx'
-import RepoModal from './RepoModal.jsx'
-import Sidebar from './Sidebar.jsx'
-import { fetchGraph } from './fetchGraph.js'
+import { useEffect, useState } from "react";
+import GraphView from "./GraphView.jsx";
+import RepoModal from "./RepoModal.jsx";
+import Sidebar from "./Sidebar.jsx";
+import { fetchGraph } from "./fetchGraph.js";
 
 /**
  * Root app component.
  * @returns {JSX.Element}
  */
 export default function App() {
-  const [graph, setGraph] = useState(null)
-  const [repoUrl, setRepoUrl] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [progress, setProgress] = useState(null)
-  const [selectedNodeId, setSelectedNodeId] = useState(null)
+  const [graph, setGraph] = useState(null);
+  const [repoUrl, setRepoUrl] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [progress, setProgress] = useState(null);
+  const [selectedNodeId, setSelectedNodeId] = useState(null);
 
-  useEffect(() => { setSelectedNodeId(null) }, [graph])
+  useEffect(() => {
+    setSelectedNodeId(null);
+  }, [graph]);
 
   async function load(url) {
-    setLoading(true)
-    setError(null)
-    setProgress(null)
+    setLoading(true);
+    setError(null);
+    setProgress(null);
     try {
       const data = await fetchGraph(url, {
         onProgress: (done, total) => setProgress({ done, total }),
-      })
-      setGraph(data)
-      setRepoUrl(url)
+      });
+      setGraph(data);
+      setRepoUrl(url);
     } catch (err) {
-      setError(err.message || 'Failed to load repository.')
+      setError(err.message || "Failed to load repository.");
     } finally {
-      setLoading(false)
-      setProgress(null)
+      setLoading(false);
+      setProgress(null);
     }
   }
 
@@ -76,5 +78,5 @@ export default function App() {
         />
       )}
     </>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 /**
  * Overlay modal for launch input.
@@ -11,15 +11,15 @@ import { useState } from 'react'
  * @returns {JSX.Element}
  */
 export default function RepoModal({ onSubmit, loading, error, progress }) {
-  const [url, setUrl] = useState('')
+  const [url, setUrl] = useState("");
 
   function handleSubmit(e) {
-    e.preventDefault()
-    if (!url.trim() || loading) return
-    onSubmit(url.trim())
+    e.preventDefault();
+    if (!url.trim() || loading) return;
+    onSubmit(url.trim());
   }
 
-  const pct = progress ? Math.round((progress.done / progress.total) * 100) : 0
+  const pct = progress ? Math.round((progress.done / progress.total) * 100) : 0;
 
   return (
     <div className="repo-modal-overlay">
@@ -34,7 +34,7 @@ export default function RepoModal({ onSubmit, loading, error, progress }) {
           className="repo-input"
           placeholder="https://github.com/owner/repo"
           value={url}
-          onChange={e => setUrl(e.target.value)}
+          onChange={(e) => setUrl(e.target.value)}
           autoFocus
           spellCheck={false}
           autoComplete="off"
@@ -48,13 +48,13 @@ export default function RepoModal({ onSubmit, loading, error, progress }) {
             className="repo-submit"
             disabled={!url.trim() || loading}
           >
-            {loading ? (progress ? `${pct}%` : 'Loading') : 'Visualize'}
+            {loading ? (progress ? `${pct}%` : "Loading") : "Visualize"}
           </button>
 
           {loading && (
             <div className="repo-progress-track">
               <div
-                className={`repo-progress-fill${progress ? '' : ' indeterminate'}`}
+                className={`repo-progress-fill${progress ? "" : " indeterminate"}`}
                 style={progress ? { width: `${pct}%` } : undefined}
               />
             </div>
@@ -62,5 +62,5 @@ export default function RepoModal({ onSubmit, loading, error, progress }) {
         </div>
       </form>
     </div>
-  )
+  );
 }

@@ -56,14 +56,16 @@ body {
   line-height: 1;
   text-transform: uppercase;
   /* Trans flag gradient across the full title */
-  background: linear-gradient(90deg,
-      #5BCEFA 0%,
-      #5BCEFA 18%,
-      #F5A9B8 32%,
-      #FFFFFF 50%,
-      #F5A9B8 68%,
-      #5BCEFA 82%,
-      #5BCEFA 100%);
+  background: linear-gradient(
+    90deg,
+    #5bcefa 0%,
+    #5bcefa 18%,
+    #f5a9b8 32%,
+    #ffffff 50%,
+    #f5a9b8 68%,
+    #5bcefa 82%,
+    #5bcefa 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -72,12 +74,14 @@ body {
 .trans-stripes {
   width: clamp(200px, 28vw, 320px);
   height: 3px;
-  background: linear-gradient(90deg,
-      #5BCEFA 0% 20%,
-      #F5A9B8 20% 40%,
-      #FFFFFF 40% 60%,
-      #F5A9B8 60% 80%,
-      #5BCEFA 80% 100%);
+  background: linear-gradient(
+    90deg,
+    #5bcefa 0% 20%,
+    #f5a9b8 20% 40%,
+    #ffffff 40% 60%,
+    #f5a9b8 60% 80%,
+    #5bcefa 80% 100%
+  );
   opacity: 0.55;
 }
 
@@ -107,8 +111,16 @@ body {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 45% at 28% 35%, rgba(91, 206, 250, 0.05), transparent 70%),
-    radial-gradient(ellipse 60% 45% at 72% 65%, rgba(245, 169, 184, 0.05), transparent 70%);
+    radial-gradient(
+      ellipse 60% 45% at 28% 35%,
+      rgba(91, 206, 250, 0.05),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 72% 65%,
+      rgba(245, 169, 184, 0.05),
+      transparent 70%
+    );
   pointer-events: none;
 }
 
@@ -160,39 +172,47 @@ body {
   text-align: center;
   padding: 14px;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
 }
 
 .circle-node.blue {
-  background: radial-gradient(circle at 44% 38%,
-      rgba(91, 206, 250, 0.14) 0%,
-      rgba(10, 28, 52, 0.90) 55%,
-      rgba(5, 8, 18, 0.97) 100%);
-  border: 2.5px solid #5BCEFA;
+  background: radial-gradient(
+    circle at 44% 38%,
+    rgba(91, 206, 250, 0.14) 0%,
+    rgba(10, 28, 52, 0.9) 55%,
+    rgba(5, 8, 18, 0.97) 100%
+  );
+  border: 2.5px solid #5bcefa;
   box-shadow:
     0 0 22px rgba(91, 206, 250, 0.85),
-    0 0 55px rgba(91, 206, 250, 0.30),
+    0 0 55px rgba(91, 206, 250, 0.3),
     inset 0 0 10px rgba(91, 206, 250, 0.08);
 }
 
 .circle-node.pink {
-  background: radial-gradient(circle at 44% 38%,
-      rgba(245, 169, 184, 0.14) 0%,
-      rgba(38, 8, 20, 0.90) 55%,
-      rgba(14, 4, 10, 0.97) 100%);
-  border: 2.5px solid #F5A9B8;
+  background: radial-gradient(
+    circle at 44% 38%,
+    rgba(245, 169, 184, 0.14) 0%,
+    rgba(38, 8, 20, 0.9) 55%,
+    rgba(14, 4, 10, 0.97) 100%
+  );
+  border: 2.5px solid #f5a9b8;
   box-shadow:
     0 0 22px rgba(245, 169, 184, 0.85),
-    0 0 55px rgba(245, 169, 184, 0.30),
+    0 0 55px rgba(245, 169, 184, 0.3),
     inset 0 0 10px rgba(245, 169, 184, 0.08);
 }
 
 .circle-node.white {
-  background: radial-gradient(circle at 44% 38%,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(28, 20, 35, 0.90) 55%,
-      rgba(10, 7, 16, 0.97) 100%);
-  border: 2.5px solid rgba(255, 255, 255, 0.90);
+  background: radial-gradient(
+    circle at 44% 38%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(28, 20, 35, 0.9) 55%,
+    rgba(10, 7, 16, 0.97) 100%
+  );
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     0 0 22px rgba(255, 255, 255, 0.75),
     0 0 55px rgba(255, 255, 255, 0.22),
@@ -205,14 +225,14 @@ body {
 
 .circle-node.blue:hover {
   box-shadow:
-    0 0 36px rgba(91, 206, 250, 1.0),
+    0 0 36px rgba(91, 206, 250, 1),
     0 0 80px rgba(91, 206, 250, 0.42),
     inset 0 0 14px rgba(91, 206, 250, 0.12);
 }
 
 .circle-node.pink:hover {
   box-shadow:
-    0 0 36px rgba(245, 169, 184, 1.0),
+    0 0 36px rgba(245, 169, 184, 1),
     0 0 80px rgba(245, 169, 184, 0.42),
     inset 0 0 14px rgba(245, 169, 184, 0.12);
 }
@@ -245,15 +265,21 @@ body {
 }
 
 .circle-node.blue .circle-title {
-  text-shadow: 0 0 6px rgba(91, 206, 250, 0.95), 0 0 14px rgba(91, 206, 250, 0.55);
+  text-shadow:
+    0 0 6px rgba(91, 206, 250, 0.95),
+    0 0 14px rgba(91, 206, 250, 0.55);
 }
 
 .circle-node.pink .circle-title {
-  text-shadow: 0 0 6px rgba(245, 169, 184, 0.95), 0 0 14px rgba(245, 169, 184, 0.55);
+  text-shadow:
+    0 0 6px rgba(245, 169, 184, 0.95),
+    0 0 14px rgba(245, 169, 184, 0.55);
 }
 
 .circle-node.white .circle-title {
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.85), 0 0 14px rgba(255, 255, 255, 0.45);
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.85),
+    0 0 14px rgba(255, 255, 255, 0.45);
 }
 
 .circle-subtitle {
@@ -287,13 +313,15 @@ body {
   color: #fff;
   fill: #fff;
   border-bottom: 1px solid rgba(245, 169, 184, 0.18);
-  transition: background 0.25s, color 0.25s;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
 
 .react-flow__controls button:hover {
   background: rgba(245, 169, 184, 0.1);
-  color: #F5A9B8;
-  fill: #F5A9B8;
+  color: #f5a9b8;
+  fill: #f5a9b8;
 }
 
 .react-flow__controls button svg {
@@ -341,31 +369,34 @@ body {
   font-size: 15px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  transition: background 0.2s, color 0.2s, text-shadow 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    text-shadow 0.2s;
 }
 
-.mode-switch-btn+.mode-switch-btn {
+.mode-switch-btn + .mode-switch-btn {
   border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .mode-switch-btn.file-btn:hover:not(.active):not(:disabled) {
-  color: #5BCEFA;
+  color: #5bcefa;
   background: rgba(91, 206, 250, 0.06);
 }
 
 .mode-switch-btn.object-btn:hover:not(.active):not(:disabled) {
-  color: #F5A9B8;
+  color: #f5a9b8;
   background: rgba(245, 169, 184, 0.06);
 }
 
 .mode-switch-btn.file-btn.active {
-  color: #5BCEFA;
+  color: #5bcefa;
   background: rgba(91, 206, 250, 0.14);
   text-shadow: 0 0 10px rgba(91, 206, 250, 0.7);
 }
 
 .mode-switch-btn.object-btn.active {
-  color: #F5A9B8;
+  color: #f5a9b8;
   background: rgba(245, 169, 184, 0.14);
   text-shadow: 0 0 10px rgba(245, 169, 184, 0.7);
 }
@@ -436,31 +467,34 @@ body {
   font-size: 16px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  transition: background 0.2s, color 0.2s, text-shadow 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    text-shadow 0.2s;
 }
 
-.mode-btn+.mode-btn {
+.mode-btn + .mode-btn {
   border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .mode-btn.file-btn:hover:not(.active) {
-  color: #5BCEFA;
+  color: #5bcefa;
   background: rgba(91, 206, 250, 0.06);
 }
 
 .mode-btn.object-btn:hover:not(.active) {
-  color: #F5A9B8;
+  color: #f5a9b8;
   background: rgba(245, 169, 184, 0.06);
 }
 
 .mode-btn.file-btn.active {
-  color: #5BCEFA;
+  color: #5bcefa;
   background: rgba(91, 206, 250, 0.14);
   text-shadow: 0 0 10px rgba(91, 206, 250, 0.6);
 }
 
 .mode-btn.object-btn.active {
-  color: #F5A9B8;
+  color: #f5a9b8;
   background: rgba(245, 169, 184, 0.14);
   text-shadow: 0 0 10px rgba(245, 169, 184, 0.6);
 }
@@ -474,7 +508,9 @@ body {
   font-family: "EB Garamond", Georgia, serif;
   font-size: 16px;
   text-align: center;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .repo-input::placeholder {
@@ -504,7 +540,9 @@ body {
   font-size: 18px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  transition: background 0.25s, border-color 0.25s;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
   padding-left: 0.28em;
 }
 
@@ -534,7 +572,14 @@ body {
 .repo-progress-fill {
   height: 100%;
   border-radius: 2px;
-  background: linear-gradient(90deg, #5BCEFA 0%, #F5A9B8 35%, #fff 50%, #F5A9B8 65%, #5BCEFA 100%);
+  background: linear-gradient(
+    90deg,
+    #5bcefa 0%,
+    #f5a9b8 35%,
+    #fff 50%,
+    #f5a9b8 65%,
+    #5bcefa 100%
+  );
   background-size: 200% 100%;
   transition: width 0.25s ease;
 }
@@ -676,13 +721,15 @@ body {
   background: rgba(15, 15, 28, 0.55);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 16px 8px 14px 16px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45),
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.45),
     0 4px 14px rgba(0, 0, 0, 0.25);
-  transition: width .28s cubic-bezier(.4, .1, .2, 1),
-    padding .28s cubic-bezier(.4, .1, .2, 1);
+  transition:
+    width 0.28s cubic-bezier(0.4, 0.1, 0.2, 1),
+    padding 0.28s cubic-bezier(0.4, 0.1, 0.2, 1);
   overflow: visible;
 }
 
@@ -709,7 +756,9 @@ body {
   justify-content: center;
   box-shadow: 4px 0 14px rgba(245, 169, 184, 0.18);
   z-index: 1;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .sidebar-toggle:hover {
@@ -759,14 +808,14 @@ body {
 }
 
 .sidebar-title {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 20px;
   letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .sidebar-count {
-  font-family: 'EB Garamond', serif;
+  font-family: "EB Garamond", serif;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.5);
 }
@@ -779,7 +828,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   color: rgba(255, 255, 255, 0.9);
-  font-family: 'EB Garamond', serif;
+  font-family: "EB Garamond", serif;
   font-size: 13px;
   outline: none;
 }
@@ -821,7 +870,7 @@ body {
   padding: 8px 10px;
   border-radius: 10px;
   cursor: pointer;
-  transition: background .15s ease;
+  transition: background 0.15s ease;
 }
 
 .sidebar-item:hover {
@@ -839,9 +888,9 @@ body {
 }
 
 .sidebar-item-title {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 15px;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.92);
   white-space: nowrap;
   overflow: hidden;
@@ -849,7 +898,7 @@ body {
 }
 
 .sidebar-item-sub {
-  font-family: 'EB Garamond', serif;
+  font-family: "EB Garamond", serif;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.45);
   white-space: nowrap;
@@ -859,7 +908,7 @@ body {
 }
 
 .sidebar-item-count {
-  font-family: 'EB Garamond', serif;
+  font-family: "EB Garamond", serif;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.78);
   background: rgba(255, 255, 255, 0.08);
@@ -878,7 +927,7 @@ body {
 /* Node muting related */
 .sidebar-item.inactive {
   opacity: 0.32;
-  transition: opacity .2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .sidebar-item.inactive:hover {
@@ -892,40 +941,41 @@ body {
 
 .sidebar-empty {
   text-align: center;
-  font-family: 'EB Garamond', serif;
+  font-family: "EB Garamond", serif;
   color: rgba(255, 255, 255, 0.4);
   padding: 18px 0;
 }
 
 /* Highlight dim selection */
 .react-flow__node.rf-dim {
-  opacity: 0.10;
-  transition: opacity .25s ease;
+  opacity: 0.1;
+  transition: opacity 0.25s ease;
 }
 
 .react-flow__node.rf-related {
   opacity: 1;
-  transition: opacity .25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .react-flow__node.rf-highlight {
   opacity: 1;
-  transition: opacity .25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .react-flow__node.rf-highlight .circle-node {
-  box-shadow: 0 0 36px rgba(245, 169, 184, 0.55),
+  box-shadow:
+    0 0 36px rgba(245, 169, 184, 0.55),
     0 0 12px rgba(245, 169, 184, 0.4);
 }
 
 .react-flow__edge.rf-edge-dim {
   opacity: 0.05;
-  transition: opacity .25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .react-flow__edge.rf-edge-highlight {
   opacity: 1;
-  transition: opacity .25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .react-flow__edge.rf-edge-highlight .react-flow__edge-path {
