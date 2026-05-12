@@ -1,8 +1,8 @@
-import { memo } from 'react'
-import { EdgeLabelRenderer, useNodes } from '@xyflow/react'
+import { memo } from "react";
+import { EdgeLabelRenderer, useNodes } from "@xyflow/react";
 
-const GAP = 8
-const LABEL_PERP = 72
+const GAP = 8;
+const LABEL_PERP = 72;
 
 /**
  * Custom ReactFlow edge, draws a straight line between the circumference of two circular nodes.
@@ -18,40 +18,48 @@ const LABEL_PERP = 72
  * @param {boolean} [props.data.dim] - Dimming flag for the label to match edge ghosting.
  * @returns {JSX.Element|null}
  */
-export default memo(function CustomEdge({ id, source, target, label, style, markerEnd, data }) {
-  const nodes = useNodes()
-  const srcNode = nodes.find(n => n.id === source)
-  const tgtNode = nodes.find(n => n.id === target)
+export default memo(function CustomEdge({
+  id,
+  source,
+  target,
+  label,
+  style,
+  markerEnd,
+  data,
+}) {
+  const nodes = useNodes();
+  const srcNode = nodes.find((n) => n.id === source);
+  const tgtNode = nodes.find((n) => n.id === target);
 
-  if (!srcNode || !tgtNode) return null
+  if (!srcNode || !tgtNode) return null;
 
-  const srcR = (srcNode.data.size ?? 90) / 2
-  const tgtR = (tgtNode.data.size ?? 90) / 2
+  const srcR = (srcNode.data.size ?? 90) / 2;
+  const tgtR = (tgtNode.data.size ?? 90) / 2;
 
-  const scx = srcNode.position.x + srcR
-  const scy = srcNode.position.y + srcR
-  const tcx = tgtNode.position.x + tgtR
-  const tcy = tgtNode.position.y + tgtR
+  const scx = srcNode.position.x + srcR;
+  const scy = srcNode.position.y + srcR;
+  const tcx = tgtNode.position.x + tgtR;
+  const tcy = tgtNode.position.y + tgtR;
 
-  const angle = Math.atan2(tcy - scy, tcx - scx)
+  const angle = Math.atan2(tcy - scy, tcx - scx);
 
-  const sx = scx + srcR * Math.cos(angle)
-  const sy = scy + srcR * Math.sin(angle)
-  const tx = tcx - tgtR * Math.cos(angle)
-  const ty = tcy - tgtR * Math.sin(angle)
+  const sx = scx + srcR * Math.cos(angle);
+  const sy = scy + srcR * Math.sin(angle);
+  const tx = tcx - tgtR * Math.cos(angle);
+  const ty = tcy - tgtR * Math.sin(angle);
 
-  const edgePath = `M ${sx} ${sy} L ${tx} ${ty}`
+  const edgePath = `M ${sx} ${sy} L ${tx} ${ty}`;
 
-  const bidirSide = data?.bidirSide ?? 0
-  const canonAngle = source < target ? angle : angle + Math.PI
-  const perpX = -Math.sin(canonAngle) * LABEL_PERP * bidirSide
-  const perpY =  Math.cos(canonAngle) * LABEL_PERP * bidirSide
+  const bidirSide = data?.bidirSide ?? 0;
+  const canonAngle = source < target ? angle : angle + Math.PI;
+  const perpX = -Math.sin(canonAngle) * LABEL_PERP * bidirSide;
+  const perpY = Math.cos(canonAngle) * LABEL_PERP * bidirSide;
 
-  const labelX = (sx + tx) / 2 + perpX
-  const labelY = (sy + ty) / 2 + perpY
+  const labelX = (sx + tx) / 2 + perpX;
+  const labelY = (sy + ty) / 2 + perpY;
 
-  const half = (100 - GAP) / 2
-  const isDimmed = data?.dim === true
+  const half = (100 - GAP) / 2;
+  const isDimmed = data?.dim === true;
 
   return (
     <>
@@ -71,15 +79,15 @@ export default memo(function CustomEdge({ id, source, target, label, style, mark
           <span
             className="nodrag nopan"
             style={{
-              position: 'absolute',
+              position: "absolute",
               transform: `translate(-50%,-50%) translate(${labelX}px,${labelY}px)`,
-              pointerEvents: 'none',
+              pointerEvents: "none",
               fontSize: 75,
               fontFamily: '"EB Garamond", Georgia, serif',
               fontWeight: 500,
-              color: 'rgba(255,255,255,0.82)',
+              color: "rgba(255,255,255,0.82)",
               opacity: isDimmed ? 0.05 : 1,
-              transition: 'opacity .25s ease',
+              transition: "opacity .25s ease",
             }}
           >
             {label}
@@ -87,5 +95,5 @@ export default memo(function CustomEdge({ id, source, target, label, style, mark
         </EdgeLabelRenderer>
       )}
     </>
-  )
-})
+  );
+});
